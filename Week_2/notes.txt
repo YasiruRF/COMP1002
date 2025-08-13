@@ -1,0 +1,24 @@
+https://www.mathsisfun.com/games/towerofhanoi.html 
+
+Lecture 02 Links
+
+Exception Documentation
+Java
+https://docs.oracle.com/javase/8/docs/api/java/lang/Exception.html?is-external=true
+
+Python
+https://docs.python.org/3/library/exceptions.html
+
+Exception Handling
+Java
+https://www.w3schools.com/java/java_try_catch.asp
+
+Python
+https://www.w3schools.com/python/gloss_python_error_handling.asp
+
+Factorial 
+https://youtu.be/eXcJOgNPYJE
+
+Fibonacci 
+https://youtu.be/wTlw7fNcO-0
+https://www.mathsisfun.com/numbers/fibonacci-sequence.html
