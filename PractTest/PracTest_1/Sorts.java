@@ -19,6 +19,7 @@ class Sorts {
           swap = true;
         }
       }
+
       if (!swap) {
         return;
       }
