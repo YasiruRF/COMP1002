@@ -50,10 +50,7 @@ public class TestHarness {
         System.out.println("--- Testing Graph 1 (From Practical) ---");
         DSAGraph graph = new DSAGraph();
 
-        // Build the first graph from the practical
-        // B E
-        // A D F G
-        // C
+        // Add vertices
         graph.addVertex("A", "A");
         graph.addVertex("B", "B");
         graph.addVertex("C", "C");
@@ -62,12 +59,13 @@ public class TestHarness {
         graph.addVertex("F", "F");
         graph.addVertex("G", "G");
 
-        // Add edges based on the diagram
+        // Edges from image (Graph 1)
         graph.addEdge("A", "B");
         graph.addEdge("A", "C");
         graph.addEdge("A", "D");
         graph.addEdge("B", "E");
         graph.addEdge("D", "F");
+        graph.addEdge("E", "F"); // Extra edge present in image between E-F
         graph.addEdge("F", "G");
 
         System.out.println("Graph 1 - Adjacency List:");
@@ -91,10 +89,7 @@ public class TestHarness {
         System.out.println("--- Testing Graph 2 (From Practical) ---");
         DSAGraph graph = new DSAGraph();
 
-        // Build the second graph from the practical
-        // B E G
-        // A D H J
-        // C F I
+        // Add vertices
         graph.addVertex("A", "A");
         graph.addVertex("B", "B");
         graph.addVertex("C", "C");
@@ -106,19 +101,24 @@ public class TestHarness {
         graph.addVertex("I", "I");
         graph.addVertex("J", "J");
 
-        // Add edges based on the diagram (assuming connections)
+        // Edges from image (Graph 2)
         graph.addEdge("A", "B");
         graph.addEdge("A", "C");
         graph.addEdge("A", "D");
         graph.addEdge("B", "E");
-        graph.addEdge("D", "H");
-        graph.addEdge("C", "F");
         graph.addEdge("E", "G");
+        graph.addEdge("G", "J");
+        graph.addEdge("D", "H");
         graph.addEdge("H", "J");
+        graph.addEdge("C", "F");
         graph.addEdge("F", "I");
+        graph.addEdge("I", "J"); // I-J edge is visible in image for full connectivity
 
         System.out.println("Graph 2 - Adjacency List:");
         graph.displayAsList();
+
+        System.out.println("\nGraph 2 - Adjacency Matrix:");
+        graph.displayAsMatrix();
 
         System.out.println("\nBreadth First Search:");
         DSALinkedList bfsResult = graph.breadthFirstSearch();
@@ -136,7 +136,6 @@ public class TestHarness {
             System.out.println("Empty traversal");
             return;
         }
-
         Object[] traversalArray = traversal.toArray();
         for (int i = 0; i < traversalArray.length; i += 2) {
             if (i + 1 < traversalArray.length) {

@@ -171,14 +171,12 @@ public class DSAGraph {
     public void deleteVertex(String label) {
         DSAGraphNode vertexToDelete = getVertex(label);
         if (vertexToDelete != null) {
-            // Remove all edges to this vertex from other vertices
             Object[] vertexArray = vertices.toArray();
             for (int i = 0; i < vertexArray.length; i++) {
                 DSAGraphNode node = (DSAGraphNode) vertexArray[i];
                 node.getAdjacent().remove(vertexToDelete);
             }
 
-            // Remove the vertex from vertices list
             vertices.remove(vertexToDelete);
         }
     }

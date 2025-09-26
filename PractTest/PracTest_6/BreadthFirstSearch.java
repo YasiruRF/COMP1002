@@ -63,9 +63,6 @@ public class BreadthFirstSearch {
         return sorted;
     }
 
-    /**
-     * Sort adjacent vertices alphabetically by label
-     */
     private static DSALinkedList getSortedAdjacent(DSALinkedList adjacent) {
         DSALinkedList sorted = new DSALinkedList();
 
@@ -78,9 +75,6 @@ public class BreadthFirstSearch {
         return sorted;
     }
 
-    /**
-     * Insert vertex into sorted list maintaining alphabetical order
-     */
     private static void insertSorted(DSALinkedList list, DSAGraphNode node) {
         if (list.isEmpty()) {
             list.insertFirst(node);

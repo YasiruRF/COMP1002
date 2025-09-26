@@ -10,7 +10,7 @@ public class menu {
     }
 
     public void run() {
-        System.out.println("=== Graph Operations Menu ===");
+        System.out.println("Graph Operations Menu");
 
         boolean quit = false;
         while (!quit) {
@@ -76,10 +76,10 @@ public class menu {
     private int getUserChoice() {
         try {
             int choice = scanner.nextInt();
-            scanner.nextLine(); // Consume newline
+            scanner.nextLine();
             return choice;
         } catch (Exception e) {
-            scanner.nextLine(); // Clear invalid input
+            scanner.nextLine();
             return -1;
         }
     }
@@ -101,7 +101,7 @@ public class menu {
         System.out.print("Enter node value (or press Enter for default): ");
         String value = scanner.nextLine().trim();
         if (value.isEmpty()) {
-            value = label; // Use label as default value
+            value = label;
         }
 
         graph.addVertex(label, value);

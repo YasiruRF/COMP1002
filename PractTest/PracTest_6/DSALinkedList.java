@@ -139,9 +139,6 @@ public class DSALinkedList {
         return false;
     }
 
-    /**
-     * Remove specific value from list (first occurrence)
-     */
     public boolean remove(Object value) {
         DSAListNode current = head;
 
@@ -173,9 +170,6 @@ public class DSALinkedList {
         return false; // Value not found
     }
 
-    /**
-     * Create a copy of this list (shallow copy)
-     */
     public DSALinkedList copy() {
         DSALinkedList newList = new DSALinkedList();
         DSAListNode current = head;
@@ -187,9 +181,6 @@ public class DSALinkedList {
         return newList;
     }
 
-    /**
-     * Convert list to array for easy iteration
-     */
     public Object[] toArray() {
         Object[] array = new Object[count];
         DSAListNode current = head;
@@ -203,9 +194,6 @@ public class DSALinkedList {
         return array;
     }
 
-    /**
-     * Insert element at specific position
-     */
     public void insertAt(int index, Object value) {
         if (index < 0 || index > count) {
             throw new IndexOutOfBoundsException("Index " + index + " out of bounds for list of size " + count);

@@ -1,9 +1,5 @@
 public class DepthFirstSearch {
 
-    /**
-     * Performs depth-first search on the given graph
-     * Returns a list of traversal edges in the format: [from, to, from, to, ...]
-     */
     public static DSALinkedList search(DSAGraph graph) {
         DSALinkedList traversal = new DSALinkedList();
         DSAStack stack = new DSAStack();
@@ -33,9 +29,6 @@ public class DepthFirstSearch {
         return traversal;
     }
 
-    /**
-     * Clear visited flag for all vertices in the graph
-     */
     private static void clearAllVisited(DSAGraph graph) {
         DSALinkedList vertices = graph.getVertices();
         Object[] vertexArray = vertices.toArray();
@@ -45,9 +38,6 @@ public class DepthFirstSearch {
         }
     }
 
-    /**
-     * Get the first vertex in alphabetical order
-     */
     private static DSAGraphNode getFirstVertexAlphabetically(DSAGraph graph) {
         DSALinkedList vertices = graph.getVertices();
         DSALinkedList sortedVertices = getSortedVertices(vertices);
@@ -57,9 +47,6 @@ public class DepthFirstSearch {
         return null;
     }
 
-    /**
-     * Get the next unvisited adjacent vertex in alphabetical order
-     */
     private static DSAGraphNode getNextUnvisitedAdjacent(DSAGraphNode vertex) {
         DSALinkedList adjacent = vertex.getAdjacent();
         DSALinkedList sortedAdj = getSortedAdjacent(adjacent);
@@ -74,9 +61,6 @@ public class DepthFirstSearch {
         return null;
     }
 
-    /**
-     * Sort vertices alphabetically by label
-     */
     private static DSALinkedList getSortedVertices(DSALinkedList vertices) {
         DSALinkedList sorted = new DSALinkedList();
 
@@ -89,9 +73,6 @@ public class DepthFirstSearch {
         return sorted;
     }
 
-    /**
-     * Sort adjacent vertices alphabetically by label
-     */
     private static DSALinkedList getSortedAdjacent(DSALinkedList adjacent) {
         DSALinkedList sorted = new DSALinkedList();
 
@@ -104,9 +85,6 @@ public class DepthFirstSearch {
         return sorted;
     }
 
-    /**
-     * Insert vertex into sorted list maintaining alphabetical order
-     */
     private static void insertSorted(DSALinkedList list, DSAGraphNode node) {
         if (list.isEmpty()) {
             list.insertFirst(node);
