@@ -108,11 +108,6 @@ public class DSALinkedList {
         System.out.println("]");
     }
 
-    // NEW METHODS FOR GRAPH OPERATIONS
-
-    /**
-     * Get element at specific index without removing it
-     */
     public Object getAt(int index) {
         if (index < 0 || index >= count) {
             throw new IndexOutOfBoundsException("Index " + index + " out of bounds for list of size " + count);
@@ -125,9 +120,6 @@ public class DSALinkedList {
         return current.getValue();
     }
 
-    /**
-     * Check if list contains a specific value
-     */
     public boolean contains(Object value) {
         DSAListNode current = head;
         while (current != null) {
@@ -211,7 +203,6 @@ public class DSALinkedList {
                 current = current.getNext();
             }
 
-            // Insert before current
             newNode.setNext(current);
             newNode.setPrev(current.getPrev());
             current.getPrev().setNext(newNode);

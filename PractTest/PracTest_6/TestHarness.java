@@ -50,7 +50,6 @@ public class TestHarness {
         System.out.println("--- Testing Graph 1 (From Practical) ---");
         DSAGraph graph = new DSAGraph();
 
-        // Add vertices
         graph.addVertex("A", "A");
         graph.addVertex("B", "B");
         graph.addVertex("C", "C");
@@ -59,13 +58,12 @@ public class TestHarness {
         graph.addVertex("F", "F");
         graph.addVertex("G", "G");
 
-        // Edges from image (Graph 1)
         graph.addEdge("A", "B");
         graph.addEdge("A", "C");
         graph.addEdge("A", "D");
         graph.addEdge("B", "E");
         graph.addEdge("D", "F");
-        graph.addEdge("E", "F"); // Extra edge present in image between E-F
+        graph.addEdge("E", "F");
         graph.addEdge("F", "G");
 
         System.out.println("Graph 1 - Adjacency List:");

@@ -18,7 +18,7 @@ public class DSAGraph {
 
         if (vertex1 != null && vertex2 != null) {
             vertex1.addEdge(vertex2);
-            vertex2.addEdge(vertex1); // For undirected graph
+            vertex2.addEdge(vertex1);
         }
     }
 
