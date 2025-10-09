@@ -1,83 +1,184 @@
 import java.io.*;
 import java.util.*;
 
-
 public class HeapMenu {
-    private static DSAHeap heap;
-    private static Scanner sc;
-    private static DSAHeapEntry[] sortedArray;
+    private static Scanner scanner = new Scanner(System.in);
+    private static DSAHeap heap = null;
 
     public static void main(String[] args) {
-        sc = new Scanner(System.in);
+        System.out.println("===========================================");
+        System.out.println("   Heap Implementation - Menu");
+        System.out.println("===========================================\n");
+
         heap = new DSAHeap(100);
-        
-        int choice;
-        do {
+
+        boolean exit = false;
+        while (!exit) {
             displayMenu();
-            choice = getIntInput("Enter choice: ");
-            System.out.println();
-            
+            int choice = getIntInput("Enter your choice: ");
+
             switch (choice) {
                 case 1:
-                    addToHeap();
+                    createNewHeap();
                     break;
                 case 2:
-                    removeFromHeap();
-                    break;
-                case 3:
-                    displayHeap();
-                    break;
-                case 4:
                     loadCSV();
                     break;
+                case 3:
+                    addEntry();
+                    break;
+                case 4:
+                    removeEntry();
+                    break;
                 case 5:
-                    heapSortCSV();
+                    displayHeap();
                     break;
                 case 6:
-                    displaySortedArray();
+                    sortCurrentHeap();
                     break;
-                case 0:
-                    System.out.println("Goodbye!");
+                case 7:
+                    heapSortCSV();
+                    break;
+                case 8:
+                    displayStatistics();
+                    break;
+                case 9:
+                    exit = true;
+                    System.out.println("Exiting program. Goodbye!");
                     break;
                 default:
-                    System.out.println("Invalid choice!");
+                    System.out.println("Invalid choice. Please try again.");
             }
-            
-        } while (choice != 0);
-        
-        sc.close();
+        }
+
+        scanner.close();
     }
 
     private static void displayMenu() {
-        System.out.println("\n=== HEAP MENU ===");
-        System.out.println("1. Add to heap");
-        System.out.println("2. Remove from heap");
-        System.out.println("3. Display heap");
-        System.out.println("4. Read CSV file into heap");
-        System.out.println("5. HeapSort CSV data");
-        System.out.println("6. Display sorted data");
-        System.out.println("0. Exit");
+        System.out.println("\n========== MENU ==========");
+        System.out.println("1. Create New Heap");
+        System.out.println("2. Load CSV File into Heap");
+        System.out.println("3. Add Entry to Heap");
+        System.out.println("4. Remove Entry from Heap");
+        System.out.println("5. Display Heap");
+        System.out.println("6. Sort Current Heap (HeapSort)");
+        System.out.println("7. Load and Sort CSV File");
+        System.out.println("8. Display Statistics");
+        System.out.println("9. Exit");
+        System.out.println("==========================");
     }
 
-    private static void addToHeap() {
-        int priority = getIntInput("Enter priority: ");
-        System.out.print("Enter value: ");
-        String value = sc.nextLine();
-        
+    private static void createNewHeap() {
+        System.out.println("\n--- Create New Heap ---");
+        System.out.println("WARNING: This will erase all current data.");
+        System.out.print("Are you sure? (y/n): ");
+        String confirm = scanner.nextLine().toLowerCase();
+
+        if (confirm.equals("y")) {
+            int size = getIntInput("Enter heap size: ");
+            if (size > 0) {
+                heap = new DSAHeap(size);
+                System.out.println("New heap created with size " + size);
+            } else {
+                System.out.println("Invalid size. Operation cancelled.");
+            }
+        } else {
+            System.out.println("Operation cancelled.");
+        }
+    }
+
+    private static void loadCSV() {
+        System.out.println("\n--- Load CSV File into Heap ---");
+        System.out.println("1. RandomNames7000.csv");
+        System.out.println("2. Custom file");
+
+        int choice = getIntInput("Select (1-2): ");
+        String filename;
+
+        if (choice == 1) {
+            filename = "RandomNames7000.csv";
+        } else if (choice == 2) {
+            System.out.print("Enter filename: ");
+            filename = scanner.nextLine();
+        } else {
+            System.out.println("Invalid choice.");
+            return;
+        }
+
+        loadFromCSV(filename);
+    }
+
+    private static void loadFromCSV(String filename) {
+        try (BufferedReader br = new BufferedReader(new FileReader(filename))) {
+            String line;
+            int successCount = 0;
+            int errorCount = 0;
+
+            System.out.println("\nLoading from " + filename + "...");
+            heap = new DSAHeap(10000);
+
+            while ((line = br.readLine()) != null) {
+                line = line.trim();
+                if (!line.isEmpty()) {
+                    String[] parts = line.split(",");
+                    if (parts.length < 2) {
+                        parts = line.split("\t");
+                    }
+
+                    if (parts.length >= 2) {
+                        try {
+                            int id = Integer.parseInt(parts[0].trim());
+                            String name = parts[1].trim();
+                            heap.add(id, name);
+                            successCount++;
+
+                            if (successCount % 100 == 0) {
+                                System.out.println("  Loaded " + successCount + " entries...");
+                            }
+                        } catch (NumberFormatException | IllegalStateException e) {
+                            errorCount++;
+                        }
+                    } else {
+                        errorCount++;
+                    }
+                }
+            }
+
+            System.out.println("\n=== Loading Complete ===");
+            System.out.println("Successfully loaded: " + successCount);
+            System.out.println("Errors: " + errorCount);
+            System.out.println("Current heap count: " + heap.getCount());
+
+        } catch (FileNotFoundException e) {
+            System.out.println("Error: File not found - " + filename);
+        } catch (IOException e) {
+            System.out.println("Error reading file: " + e.getMessage());
+        }
+    }
+
+    private static void addEntry() {
+        System.out.print("\nEnter Priority (Student ID): ");
+        String priorityStr = scanner.nextLine();
+        System.out.print("Enter Value (Name): ");
+        String value = scanner.nextLine();
+
         try {
+            int priority = Integer.parseInt(priorityStr);
             heap.add(priority, value);
-            System.out.println("Added successfully. Count: " + heap.getCount());
-        } catch (Exception e) {
+            System.out.println("Entry added. Heap count: " + heap.getCount());
+        } catch (NumberFormatException e) {
+            System.out.println("Error: Invalid priority.");
+        } catch (IllegalStateException e) {
             System.out.println("Error: " + e.getMessage());
         }
     }
 
-    private static void removeFromHeap() {
+    private static void removeEntry() {
         try {
             DSAHeapEntry entry = heap.remove();
-            System.out.println("Removed: " + entry);
+            System.out.println("\nRemoved: " + entry.getPriority() + " - " + entry.getValue());
             System.out.println("Remaining: " + heap.getCount());
-        } catch (Exception e) {
+        } catch (IllegalStateException e) {
             System.out.println("Error: " + e.getMessage());
         }
     }
@@ -86,59 +187,102 @@ public class HeapMenu {
         heap.display();
     }
 
-    private static void loadCSV() {
-        String filename = "RandomNames7000.csv";
-        System.out.println("Loading from " + filename);
-        sortedArray = null; // Invalidate sorted data
+    private static void sortCurrentHeap() {
+        System.out.println("\n--- Sort Current Heap ---");
 
-        try {
-            BufferedReader br = new BufferedReader(new FileReader(filename));
-            String line;
-            int count = 0;
-            
-            // Clear heap
-            heap = new DSAHeap(10000);
-            
-            while ((line = br.readLine()) != null) {
-                line = line.trim();
-                if (!line.isEmpty()) {
-                    String[] parts = line.split(",");
-                    if (parts.length >= 2) {
-                        try {
-                            int id = Integer.parseInt(parts[0].trim());
-                            String name = parts[1].trim();
-                            heap.add(id, name);
-                            count++;
-                        } catch (NumberFormatException e) {
-                            // Skip invalid lines
-                        }
-                    }
-                }
-            }
-            br.close();
-            
-            System.out.println("Loaded " + count + " entries into heap");
-            
-        } catch (IOException e) {
-            System.out.println("Error reading file: " + e.getMessage());
+        if (heap.isEmpty()) {
+            System.out.println("Heap is empty! Add entries first.");
+            return;
+        }
+
+        // Extract all entries from heap into array
+        int count = heap.getCount();
+        DSAHeapEntry[] array = new DSAHeapEntry[count];
+
+        System.out.println("Extracting " + count + " entries from heap...");
+
+        // Create temporary copy of heap data
+        DSAHeap tempHeap = new DSAHeap(count);
+        for (int i = 0; i < count; i++) {
+            DSAHeapEntry entry = heap.remove();
+            array[i] = new DSAHeapEntry(entry.getPriority(), entry.getValue());
+            tempHeap.add(entry.getPriority(), entry.getValue());
+        }
+
+        // Restore original heap
+        heap = tempHeap;
+
+        System.out.println("\nBefore sorting (first 5):");
+        for (int i = 0; i < Math.min(5, array.length); i++) {
+            System.out.println("  " + array[i].getPriority() + " - " + array[i].getValue());
+        }
+
+        // Sort
+        long start = System.currentTimeMillis();
+        HeapSort.heapSort(array, array.length);
+        long end = System.currentTimeMillis();
+
+        System.out.println("\nAfter sorting (first 5):");
+        for (int i = 0; i < Math.min(5, array.length); i++) {
+            System.out.println("  " + array[i].getPriority() + " - " + array[i].getValue());
+        }
+
+        System.out.println("\nLast 5:");
+        for (int i = Math.max(0, array.length - 5); i < array.length; i++) {
+            System.out.println("  " + array[i].getPriority() + " - " + array[i].getValue());
+        }
+
+        // Verify
+        boolean sorted = verifySorted(array);
+        System.out.println("\nTime: " + (end - start) + " ms");
+        System.out.println("Verification: " + (sorted ? "PASS" : "FAIL"));
+
+        // Export option
+        System.out.print("\nExport sorted data? (y/n): ");
+        String export = scanner.nextLine().toLowerCase();
+        if (export.equals("y")) {
+            System.out.print("Filename: ");
+            String filename = scanner.nextLine();
+            exportData(array, filename);
         }
     }
 
     private static void heapSortCSV() {
-        String filename = "RandomNames7000.csv";
-        System.out.println("Loading from " + filename);
-        sortedArray = null; // Invalidate previous sorted data
+        System.out.println("\n--- Load and Sort CSV File ---");
+        System.out.println("1. RandomNames7000.csv");
+        System.out.println("2. Custom file");
 
-        try {
-            // Read CSV into array
-            ArrayList<DSAHeapEntry> list = new ArrayList<>();
-            BufferedReader br = new BufferedReader(new FileReader(filename));
+        int choice = getIntInput("Select (1-2): ");
+        String filename;
+
+        if (choice == 1) {
+            filename = "RandomNames7000.csv";
+        } else if (choice == 2) {
+            System.out.print("Enter filename: ");
+            filename = scanner.nextLine();
+        } else {
+            System.out.println("Invalid choice.");
+            return;
+        }
+
+        performHeapSort(filename);
+    }
+
+    private static void performHeapSort(String filename) {
+        try (BufferedReader br = new BufferedReader(new FileReader(filename))) {
             String line;
-            
+            ArrayList<DSAHeapEntry> list = new ArrayList<>();
+
+            System.out.println("\nReading " + filename + "...");
+
             while ((line = br.readLine()) != null) {
                 line = line.trim();
                 if (!line.isEmpty()) {
                     String[] parts = line.split(",");
+                    if (parts.length < 2) {
+                        parts = line.split("\t");
+                    }
+
                     if (parts.length >= 2) {
                         try {
                             int id = Integer.parseInt(parts[0].trim());
@@ -150,76 +294,91 @@ public class HeapMenu {
                     }
                 }
             }
-            br.close();
-            
+
             if (list.isEmpty()) {
-                System.out.println("No data loaded");
+                System.out.println("No valid data found.");
                 return;
             }
-            
-            // Convert to array and sort
+
+            System.out.println("Read " + list.size() + " entries");
+
             DSAHeapEntry[] array = list.toArray(new DSAHeapEntry[0]);
-            
-            System.out.println("\nFirst 5 before sort:");
+
+            System.out.println("\nBefore sorting (first 5):");
             for (int i = 0; i < Math.min(5, array.length); i++) {
                 System.out.println("  " + array[i].getPriority() + " - " + array[i].getValue());
             }
-            
+
+            // Sort
+            System.out.println("\nSorting...");
             long start = System.currentTimeMillis();
             HeapSort.heapSort(array, array.length);
             long end = System.currentTimeMillis();
-            
-            sortedArray = array; // Store the sorted array
 
-            System.out.println("\nFirst 5 after sort:");
+            System.out.println("\nAfter sorting (first 5):");
             for (int i = 0; i < Math.min(5, array.length); i++) {
                 System.out.println("  " + array[i].getPriority() + " - " + array[i].getValue());
             }
-            
-            System.out.println("\nSorted " + array.length + " entries in " + (end - start) + " ms");
-            
-            // Verify
-            boolean sorted = true;
-            for (int i = 1; i < array.length; i++) {
-                if (array[i].getPriority() < array[i-1].getPriority()) {
-                    sorted = false;
-                    break;
-                }
+
+            System.out.println("\nLast 5:");
+            for (int i = Math.max(0, array.length - 5); i < array.length; i++) {
+                System.out.println("  " + array[i].getPriority() + " - " + array[i].getValue());
             }
+
+            // Verify
+            boolean sorted = verifySorted(array);
+            System.out.println("\nTime: " + (end - start) + " ms");
             System.out.println("Verification: " + (sorted ? "PASS" : "FAIL"));
-            
+
+            // Export
+            System.out.print("\nExport sorted data? (y/n): ");
+            String export = scanner.nextLine().toLowerCase();
+            if (export.equals("y")) {
+                System.out.print("Filename: ");
+                String outFile = scanner.nextLine();
+                exportData(array, outFile);
+            }
+
+        } catch (FileNotFoundException e) {
+            System.out.println("Error: File not found - " + filename);
         } catch (IOException e) {
             System.out.println("Error: " + e.getMessage());
         }
     }
 
-    private static void displaySortedArray() {
-        System.out.println("--- Displaying Sorted Data ---");
-        if (sortedArray == null) {
-            System.out.println("No data has been sorted yet. Please run option 5 first.");
-            return;
+    private static void exportData(DSAHeapEntry[] array, String filename) {
+        try (PrintWriter pw = new PrintWriter(new FileWriter(filename))) {
+            for (DSAHeapEntry entry : array) {
+                pw.println(entry.getPriority() + "," + entry.getValue());
+            }
+            System.out.println("Exported " + array.length + " entries to " + filename);
+        } catch (IOException e) {
+            System.out.println("Error exporting: " + e.getMessage());
         }
+    }
 
-        System.out.println("Total entries: " + sortedArray.length);
+    private static void displayStatistics() {
+        System.out.println("\n=== Heap Statistics ===");
+        System.out.println("Entries: " + heap.getCount());
+        System.out.println("Empty: " + (heap.isEmpty() ? "Yes" : "No"));
+    }
 
-        System.out.println("\nFirst 10 entries (sorted ascending):");
-        for (int i = 0; i < Math.min(10, sortedArray.length); i++) {
-            System.out.println("  " + sortedArray[i]);
+    private static boolean verifySorted(DSAHeapEntry[] array) {
+        for (int i = 1; i < array.length; i++) {
+            if (array[i].getPriority() < array[i - 1].getPriority()) {
+                return false;
+            }
         }
-
-        System.out.println("\nLast 10 entries (sorted ascending):");
-        for (int i = Math.max(0, sortedArray.length - 10); i < sortedArray.length; i++) {
-            System.out.println("  " + sortedArray[i]);
-        }
+        return true;
     }
 
     private static int getIntInput(String prompt) {
         while (true) {
             try {
                 System.out.print(prompt);
-                return Integer.parseInt(sc.nextLine());
+                return Integer.parseInt(scanner.nextLine());
             } catch (NumberFormatException e) {
-                System.out.println("Invalid input!");
+                System.out.println("Invalid input.");
             }
         }
     }
