@@ -1,12 +1,11 @@
 import java.io.*;
 import java.util.*;
 
-/**
- * HeapMenu - Simple menu-driven program for Heap operations
- */
+
 public class HeapMenu {
     private static DSAHeap heap;
     private static Scanner sc;
+    private static DSAHeapEntry[] sortedArray;
 
     public static void main(String[] args) {
         sc = new Scanner(System.in);
@@ -34,6 +33,9 @@ public class HeapMenu {
                 case 5:
                     heapSortCSV();
                     break;
+                case 6:
+                    displaySortedArray();
+                    break;
                 case 0:
                     System.out.println("Goodbye!");
                     break;
@@ -51,8 +53,9 @@ public class HeapMenu {
         System.out.println("1. Add to heap");
         System.out.println("2. Remove from heap");
         System.out.println("3. Display heap");
-        System.out.println("4. Read CSV file");
+        System.out.println("4. Read CSV file into heap");
         System.out.println("5. HeapSort CSV data");
+        System.out.println("6. Display sorted data");
         System.out.println("0. Exit");
     }
 
@@ -84,9 +87,10 @@ public class HeapMenu {
     }
 
     private static void loadCSV() {
-        System.out.print("Enter CSV filename: ");
-        String filename = sc.nextLine().trim();
-        
+        String filename = "RandomNames7000.csv";
+        System.out.println("Loading from " + filename);
+        sortedArray = null; // Invalidate sorted data
+
         try {
             BufferedReader br = new BufferedReader(new FileReader(filename));
             String line;
@@ -121,9 +125,10 @@ public class HeapMenu {
     }
 
     private static void heapSortCSV() {
-        System.out.print("Enter CSV filename: ");
-        String filename = sc.nextLine().trim();
-        
+        String filename = "RandomNames7000.csv";
+        System.out.println("Loading from " + filename);
+        sortedArray = null; // Invalidate previous sorted data
+
         try {
             // Read CSV into array
             ArrayList<DSAHeapEntry> list = new ArrayList<>();
@@ -164,6 +169,8 @@ public class HeapMenu {
             HeapSort.heapSort(array, array.length);
             long end = System.currentTimeMillis();
             
+            sortedArray = array; // Store the sorted array
+
             System.out.println("\nFirst 5 after sort:");
             for (int i = 0; i < Math.min(5, array.length); i++) {
                 System.out.println("  " + array[i].getPriority() + " - " + array[i].getValue());
@@ -183,6 +190,26 @@ public class HeapMenu {
             
         } catch (IOException e) {
             System.out.println("Error: " + e.getMessage());
+        }
+    }
+
+    private static void displaySortedArray() {
+        System.out.println("--- Displaying Sorted Data ---");
+        if (sortedArray == null) {
+            System.out.println("No data has been sorted yet. Please run option 5 first.");
+            return;
+        }
+
+        System.out.println("Total entries: " + sortedArray.length);
+
+        System.out.println("\nFirst 10 entries (sorted ascending):");
+        for (int i = 0; i < Math.min(10, sortedArray.length); i++) {
+            System.out.println("  " + sortedArray[i]);
+        }
+
+        System.out.println("\nLast 10 entries (sorted ascending):");
+        for (int i = Math.max(0, sortedArray.length - 10); i < sortedArray.length; i++) {
+            System.out.println("  " + sortedArray[i]);
         }
     }
 

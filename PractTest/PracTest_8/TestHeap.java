@@ -1,10 +1,7 @@
 import java.io.*;
 import java.util.*;
 
-/**
- * TestHeap - Test driver for DSAHeap and HeapSort
- * Tests basic heap operations and heap sort with file data
- */
+
 public class TestHeap {
 
     public static void main(String[] args) {
@@ -26,9 +23,7 @@ public class TestHeap {
         }
     }
 
-    /**
-     * Test basic heap add and remove operations
-     */
+    
     private static void testBasicHeapOperations() {
         System.out.println("--- Test 1: Basic Heap Operations ---");
 
@@ -56,13 +51,10 @@ public class TestHeap {
         System.out.println("\n✓ Basic operations test completed\n");
     }
 
-    /**
-     * Test heap sort with small dataset
-     */
+
     private static void testHeapSortSmall() {
         System.out.println("--- Test 2: HeapSort with Small Dataset ---");
 
-        // Create test array matching lecture example
         int[] testPriorities = { 5, 4, 1, 11, 10, 3, 2, 16, 12 };
         DSAHeapEntry[] testArray = new DSAHeapEntry[testPriorities.length];
 
@@ -73,7 +65,6 @@ public class TestHeap {
         }
         System.out.println();
 
-        // Sort using in-place heapSort
         HeapSort.heapSort(testArray, testArray.length);
 
         System.out.println("\nSorted array:");
@@ -82,7 +73,6 @@ public class TestHeap {
         }
         System.out.println();
 
-        // Verify it's sorted
         boolean isSorted = true;
         for (int i = 1; i < testArray.length; i++) {
             if (testArray[i].getPriority() < testArray[i - 1].getPriority()) {
@@ -99,17 +89,12 @@ public class TestHeap {
         System.out.println();
     }
 
-    /**
-     * Load data from CSV file and perform heap sort
-     * 
-     * @param filename Name of CSV file to load
-     */
     private static void testHeapSortFromFile(String filename) {
         System.out.println("--- Test 3: HeapSort from CSV File ---");
         System.out.println("Loading file: " + filename);
 
         try {
-            // Read the file
+
             ArrayList<DSAHeapEntry> dataList = loadCSV(filename);
 
             if (dataList.isEmpty()) {
@@ -122,20 +107,17 @@ public class TestHeap {
             // Convert to array
             DSAHeapEntry[] dataArray = dataList.toArray(new DSAHeapEntry[0]);
 
-            // Show first few entries before sorting
             System.out.println("\nFirst 5 entries before sorting:");
             for (int i = 0; i < Math.min(5, dataArray.length); i++) {
                 System.out.println("  " + dataArray[i]);
             }
 
-            // Sort the array
             long startTime = System.currentTimeMillis();
             HeapSort.heapSort(dataArray, dataArray.length);
             long endTime = System.currentTimeMillis();
 
             System.out.println("\nSorting completed in " + (endTime - startTime) + " ms");
 
-            // Show first few entries after sorting
             System.out.println("\nFirst 5 entries after sorting:");
             for (int i = 0; i < Math.min(5, dataArray.length); i++) {
                 System.out.println("  " + dataArray[i]);
@@ -146,7 +128,6 @@ public class TestHeap {
                 System.out.println("  " + dataArray[i]);
             }
 
-            // Verify sorting
             boolean isSorted = verifySorted(dataArray);
             if (isSorted) {
                 System.out.println("\n✓ File data is correctly sorted!");
@@ -160,13 +141,6 @@ public class TestHeap {
         }
     }
 
-    /**
-     * Load CSV file with student ID and name
-     * 
-     * @param filename CSV file name
-     * @return ArrayList of DSAHeapEntry objects
-     * @throws IOException if file cannot be read
-     */
     private static ArrayList<DSAHeapEntry> loadCSV(String filename) throws IOException {
         ArrayList<DSAHeapEntry> data = new ArrayList<>();
         BufferedReader br = new BufferedReader(new FileReader(filename));
@@ -175,16 +149,13 @@ public class TestHeap {
         while ((line = br.readLine()) != null) {
             line = line.trim();
             if (!line.isEmpty()) {
-                // Split by comma
                 String[] parts = line.split(",");
                 if (parts.length >= 2) {
                     try {
-                        // First part is student ID (priority), second is name (value)
                         int studentId = Integer.parseInt(parts[0].trim());
                         String name = parts[1].trim();
                         data.add(new DSAHeapEntry(studentId, name));
                     } catch (NumberFormatException e) {
-                        // Skip invalid lines
                         System.out.println("Skipping invalid line: " + line);
                     }
                 }
@@ -195,12 +166,6 @@ public class TestHeap {
         return data;
     }
 
-    /**
-     * Verify that an array is sorted in ascending order
-     * 
-     * @param array Array to verify
-     * @return true if sorted, false otherwise
-     */
     private static boolean verifySorted(DSAHeapEntry[] array) {
         for (int i = 1; i < array.length; i++) {
             if (array[i].getPriority() < array[i - 1].getPriority()) {
